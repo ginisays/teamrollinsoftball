@@ -287,7 +287,11 @@ footer a{color:var(--silver2);}
 .org-calendar-empty-copy{font-size:13px;color:var(--muted);line-height:1.5;}
 .onboarding-faqs{width:min(100% - 10%,960px);margin:48px auto 0;text-align:center;}
 .onboarding-faqs-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:32px;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;}
-.onboarding-faqs-frame{display:block;width:100%;height:75vh;min-height:680px;border:1px solid var(--border2);border-radius:10px;background:var(--white);}
+.onboarding-doc{width:min(100% - 10%,960px);margin:0 auto;}
+.onboarding-doc-link{margin-bottom:12px;text-align:right;font-size:13px;}
+.onboarding-doc-link a{color:var(--silver);text-underline-offset:3px;}
+.onboarding-doc-frame,.onboarding-faqs-frame{display:block;width:100%;height:75vh;min-height:680px;border:1px solid var(--border2);border-radius:10px;background:var(--white);}
+.onboarding-doc-frame{min-height:480px;}
 .lesson-schedule-frame,.lesson-form-frame{position:relative;width:100%;overflow:hidden;border:1px solid var(--border2);border-radius:8px;background:var(--white);}
 .lesson-schedule-frame iframe{display:block;width:100%;height:70vh;min-height:520px;border:0;}
 .lesson-forms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;}
@@ -596,236 +600,9 @@ body:not(.is-fam-coach) .fam-edit-controls{display:none;}
 <!-- NEW MEMBERS (requires login) -->
 <div class="page" id="page-checklist">
   <div class="sec-head"><span class="eyebrow">Team Rollin TX</span><h2 class="sec-title">Player Onboarding</h2></div>
-  <div style="padding:0 5%;margin-bottom:16px;">
-    <div style="display:flex;gap:4px;flex-wrap:wrap;">
-      <button onclick="famTab('10U',this)" id="fam-tab-10U" style="padding:5px 18px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">10U</button>
-      <button onclick="famTab('12U',this)" id="fam-tab-12U" style="padding:5px 18px;border-radius:20px;border:1px solid var(--scarlet);background:var(--scarlet);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">12U</button>
-      <button onclick="famTab('14U',this)" id="fam-tab-14U" style="padding:5px 18px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">14U</button>
-      <button onclick="famTab('16U',this)" id="fam-tab-16U" style="padding:5px 18px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">16U</button>
-    </div>
-  </div>
-  <div id="fam-10U" style="display:none;">
-  <div class="sec">
-    <div class="grid2">
-      <div>
-        <div class="card editable-card" data-card-key="10u-todo">
-          <div class="card-head"><div class="card-title">To-Do List</div></div>
-          <div class="card-body" data-card-id="10u-todo">
-            <div class="chk"><span class="chk-icon">□</span><span>Email birth certificate to <a href="mailto:teamrollinfastpitch@gmail.com" style="color:var(--silver);text-decoration:underline;">teamrollinfastpitch@gmail.com</a> (stored securely and removed from email)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Sign up for <strong>Parent / Family Jobs</strong> (optional — please see your Team Mom)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Sign and return contract page (comes in binder)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>GroupMe Official</strong> (by invite)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>GroupMe Parents</strong> (by invite)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>Game Changer</strong></span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>Player GroupMe</strong> (by invite)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>Softball Registrations for Tournaments</strong> (by invite)</span></div>
-          </div>
-        </div>
-        <div class="card editable-card" data-card-key="10u-equipment">
-          <div class="card-head"><div class="card-title">Team Equipment to Collect</div></div>
-          <div class="card-body" data-card-id="10u-equipment">
-            <div class="chk"><span class="chk-icon">□</span><span>Binder</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Helmet</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>PVC Pipe</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Practice Jerseys</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Game Jerseys</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Socks / Belts</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>BP Jacket</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Rain Jacket</span></div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="card editable-card" data-card-key="10u-purchase">
-          <div class="card-head"><div class="card-title">Purchase on Your Own</div></div>
-          <div class="card-body" data-card-id="10u-purchase">
-            <div class="chk"><span class="chk-icon">•</span><span><a href="https://www.amazon.com/Easton-Backpack-Equipment-Fastpitch-Softball/dp/B0BFBQMBNL" target="_blank" style="color:var(--silver);text-decoration:underline;">Bat Bag</a> or <a href="https://a.co/d/8QkmIuB" target="_blank" style="color:var(--silver);text-decoration:underline;">Catcher Bag</a></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span><a href="https://www.newbalance.com/pd/fresh-foam-3000v7-rubber-molded/J3000V7-45219.html" target="_blank" style="color:var(--silver);text-decoration:underline;">Cleats (Youth sizes)</a></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span><a href="https://a.co/d/9FvRx7I" target="_blank" style="color:var(--silver);text-decoration:underline;">Turf Shoes (Adult sizes)</a></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Game Day <strong>Black pants</strong> (your choice of style / brand)</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Practice <strong>Charcoal pants</strong> (your choice of style / brand)</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>White socks / belt for practice</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Practice <strong>Black pants</strong> (if desired)</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Black Face Mask</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Black Batting Gloves (your choice of style)</span></div>
-          </div>
-        </div>
-        <div class="card editable-card" data-card-key="10u-contacts">
-          <div class="card-head"><div class="card-title">Important Contacts</div></div>
-          <div class="card-body" data-card-id="10u-contacts">
-            <div class="chk"><span class="chk-icon">•</span><span>Coach Mo — <strong>(313) 942-5116</strong></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Allison — <strong>(808) 753-3882</strong></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  </div>
-  <div id="fam-14U" style="display:none;">
-  <div class="sec">
-    <div class="grid2">
-      <div>
-        <div class="card editable-card" data-card-key="14u-checklist">
-          <div class="card-head"><div class="card-title">To-Do List</div></div>
-          <div class="card-body" data-card-id="14u-checklist">
-            <div class="chk"><span class="chk-icon">□</span><span>Email birth certificate to <a href="mailto:teamrollinfastpitch@gmail.com" style="color:var(--silver);text-decoration:underline;">teamrollinfastpitch@gmail.com</a> (stored securely and removed from email)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Sign up for <strong>Parent / Family Jobs</strong> (optional — please see your Team Mom)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Sign and return contract page (comes in binder)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>GroupMe Official</strong> (by invite)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>GroupMe Parents</strong> (by invite)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>Game Changer</strong></span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>Player GroupMe</strong> (by invite)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>Softball Registrations for Tournaments</strong> (by invite)</span></div>
-          </div>
-        </div>
-        <div class="card editable-card" data-card-key="14u-equipment">
-          <div class="card-head"><div class="card-title">Team Equipment to Collect</div></div>
-          <div class="card-body" data-card-id="14u-equipment">
-            <div class="chk"><span class="chk-icon">□</span><span>Binder</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Helmet</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>PVC Pipe</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Practice Jerseys</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Game Jerseys</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Socks / Belts</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>BP Jacket</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Rain Jacket</span></div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="card editable-card" data-card-key="14u-purchase">
-          <div class="card-head"><div class="card-title">Purchase on Your Own</div></div>
-          <div class="card-body" data-card-id="14u-purchase">
-            <div class="chk"><span class="chk-icon">•</span><span><a href="https://www.amazon.com/Easton-Backpack-Equipment-Fastpitch-Softball/dp/B0BFBQMBNL" target="_blank" style="color:var(--silver);text-decoration:underline;">Bat Bag</a> or <a href="https://a.co/d/8QkmIuB" target="_blank" style="color:var(--silver);text-decoration:underline;">Catcher Bag</a></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span><a href="https://www.newbalance.com/pd/fresh-foam-3000v7-rubber-molded/J3000V7-45219.html" target="_blank" style="color:var(--silver);text-decoration:underline;">Cleats (Youth sizes)</a></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span><a href="https://a.co/d/9FvRx7I" target="_blank" style="color:var(--silver);text-decoration:underline;">Turf Shoes (Adult sizes)</a></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Game Day <strong>Black pants</strong> (your choice of style / brand)</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Practice <strong>Charcoal pants</strong> (your choice of style / brand)</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>White socks / belt for practice</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Practice <strong>Black pants</strong> (if desired)</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Black Face Mask</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Black Batting Gloves (your choice of style)</span></div>
-          </div>
-        </div>
-        <div class="card editable-card" data-card-key="14u-contacts">
-          <div class="card-head"><div class="card-title">Important Contacts</div></div>
-          <div class="card-body" data-card-id="14u-contacts">
-            <div class="chk"><span class="chk-icon">•</span><span>Coach Mo — <strong>(313) 942-5116</strong></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Allison — <strong>(808) 753-3882</strong></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  </div>
-  <div id="fam-16U" style="display:none;">
-  <div class="sec">
-    <div class="grid2">
-      <div>
-        <div class="card editable-card" data-card-key="16u-checklist">
-          <div class="card-head"><div class="card-title">To-Do List</div></div>
-          <div class="card-body" data-card-id="16u-checklist">
-            <div class="chk"><span class="chk-icon">□</span><span>Email birth certificate to <a href="mailto:teamrollinfastpitch@gmail.com" style="color:var(--silver);text-decoration:underline;">teamrollinfastpitch@gmail.com</a> (stored securely and removed from email)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Sign up for <strong>Parent / Family Jobs</strong> (optional — please see your Team Mom)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Sign and return contract page (comes in binder)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>GroupMe Official</strong> (by invite)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>GroupMe Parents</strong> (by invite)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>Game Changer</strong></span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>Player GroupMe</strong> (by invite)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>Softball Registrations for Tournaments</strong> (by invite)</span></div>
-          </div>
-        </div>
-        <div class="card editable-card" data-card-key="16u-equipment">
-          <div class="card-head"><div class="card-title">Team Equipment to Collect</div></div>
-          <div class="card-body" data-card-id="16u-equipment">
-            <div class="chk"><span class="chk-icon">□</span><span>Binder</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Helmet</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>PVC Pipe</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Practice Jerseys</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Game Jerseys</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Socks / Belts</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>BP Jacket</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Rain Jacket</span></div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="card editable-card" data-card-key="16u-purchase">
-          <div class="card-head"><div class="card-title">Purchase on Your Own</div></div>
-          <div class="card-body" data-card-id="16u-purchase">
-            <div class="chk"><span class="chk-icon">•</span><span><a href="https://www.amazon.com/Easton-Backpack-Equipment-Fastpitch-Softball/dp/B0BFBQMBNL" target="_blank" style="color:var(--silver);text-decoration:underline;">Bat Bag</a> or <a href="https://a.co/d/8QkmIuB" target="_blank" style="color:var(--silver);text-decoration:underline;">Catcher Bag</a></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span><a href="https://www.amazon.com/New-Balance-Womens-Fresh-Softball/dp/B0CLBBRB7T" target="_blank" style="color:var(--silver);text-decoration:underline;">Cleats</a></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span><a href="https://a.co/d/9FvRx7I" target="_blank" style="color:var(--silver);text-decoration:underline;">Turf Shoes (Adult sizes)</a></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Game Day <strong>Black pants</strong> (your choice of style / brand)</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Practice <strong>Charcoal pants</strong> (your choice of style / brand)</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>White socks / belt for practice</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Practice <strong>Black pants</strong> (if desired)</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Black Face Mask</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Black Batting Gloves (your choice of style)</span></div>
-          </div>
-        </div>
-        <div class="card editable-card" data-card-key="16u-contacts">
-          <div class="card-head"><div class="card-title">Important Contacts</div></div>
-          <div class="card-body" data-card-id="16u-contacts">
-            <div class="chk"><span class="chk-icon">•</span><span>Coach Mo — <strong>(313) 942-5116</strong></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Xio — <strong>(512) 496-0809</strong></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  </div>
-  <div id="fam-12U">
-  <div class="sec">
-    <div class="grid2">
-      <div>
-        <div class="card editable-card" data-card-key="12u-todo">
-          <div class="card-head"><div class="card-title">To-Do List</div></div>
-          <div class="card-body" data-card-id="12u-todo">
-            <div class="chk"><span class="chk-icon">□</span><span>Fill out <a href="https://docs.google.com/forms/d/e/1FAIpQLSeJbTHwdSxOMYduG_sI776F_M-nrcQ7brgbMGQCmsiDyzqiPg/viewform" target="_blank" style="color:var(--silver);text-decoration:underline;">Intake Form</a></span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Email birth certificate to Allison (for 12U)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Sign up for <a onclick="go('lessons')" style="color:var(--silver);text-decoration:underline;cursor:pointer;">Privates / Semi-Privates</a></span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Sign and return contract page (in binder)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>GroupMe Official</strong> (by invite)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>GroupMe Parents</strong> (by invite)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <a href="http://web.gc.com/teams/hO7PpnLBZi22/live" target="_blank" style="color:var(--silver);text-decoration:underline;">12U Game Changer</a></span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>Player GroupMe</strong> (by invite)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Join <strong>NCS Softball Reg</strong> (email invite)</span></div>
-          </div>
-        </div>
-        <div class="card editable-card" data-card-key="12u-equipment">
-          <div class="card-head"><div class="card-title">Team Equipment to Collect</div></div>
-          <div class="card-body" data-card-id="12u-equipment">
-            <div class="chk"><span class="chk-icon">□</span><span>Binder</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Helmet (see Allison to get sized)</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>PVC Pipe</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>Practice Jerseys + Game Jerseys</span></div>
-            <div class="chk"><span class="chk-icon">□</span><span>3 Socks / Belts · Hitting Jacket · Beanie</span></div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="card editable-card" data-card-key="12u-purchase">
-          <div class="card-head"><div class="card-title">Purchase on Your Own</div></div>
-          <div class="card-body" data-card-id="12u-purchase">
-            <div class="chk"><span class="chk-icon">•</span><span><a href="https://www.amazon.com/Easton-Backpack-Equipment-Fastpitch-Softball/dp/B0BFBQMBNL" target="_blank" style="color:var(--silver);text-decoration:underline;">Bat Bag</a> or <a href="https://a.co/d/8QkmIuB" target="_blank" style="color:var(--silver);text-decoration:underline;">Catcher Bag</a></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span><a href="https://www.amazon.com/New-Balance-Womens-Molded-Softball/dp/B09K4TYBTQ" target="_blank" style="color:var(--silver);text-decoration:underline;">Cleats</a> · <a href="https://www.newbalance.com/pd/fresh-foam-3000v7-rubber-molded/J3000V7-45219.html" target="_blank" style="color:var(--silver);text-decoration:underline;">Youth sizes</a></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span><a href="https://www.amazon.com/New-Balance-Unisex-Child-FuelCell-Turf-Trainer/dp/B0BJ82GQY6" target="_blank" style="color:var(--silver);text-decoration:underline;">Turf Shoes (youth)</a> · <a href="https://a.co/d/9FvRx7I" target="_blank" style="color:var(--silver);text-decoration:underline;">Adult</a></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Game Day <strong>Black pants</strong> (your choice)</span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Practice <strong>Charcoal pants</strong> · Black face mask · Black batting gloves</span></div>
-          </div>
-        </div>
-        <div class="card editable-card" data-card-key="12u-contacts">
-          <div class="card-head"><div class="card-title">Important Contacts</div></div>
-          <div class="card-body" data-card-id="12u-contacts">
-            <div class="chk"><span class="chk-icon">•</span><span>Coach Jaz — <strong>(801) 719-4750</strong></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Allison (12s) — <strong>(808) 753-3882</strong></span></div>
-            <div class="chk"><span class="chk-icon">•</span><span>Xiomara (16s) — <strong>(512) 496-0808</strong></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="onboarding-doc">
+    <p class="onboarding-doc-link"><a href="https://docs.google.com/document/d/1jyJSvxg7xYmC8558Cx42htHfyaCyre13Vols1MPD8H8/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Open onboarding guide in Google Docs (new tab)</a></p>
+    <iframe class="onboarding-doc-frame" src="https://docs.google.com/document/d/1jyJSvxg7xYmC8558Cx42htHfyaCyre13Vols1MPD8H8/preview" title="Team Rollin Player Onboarding Guide" loading="lazy"></iframe>
   </div>
   <section class="onboarding-faqs" aria-labelledby="onboarding-faqs-title">
     <h3 class="onboarding-faqs-title" id="onboarding-faqs-title">FAQs</h3>
@@ -3982,19 +3759,6 @@ function deleteHistory(id) {
   bookingHistory = bookingHistory.filter(function(x){ return x.id!==id; });
   localStorage.setItem(HIST_KEY, JSON.stringify(bookingHistory));
   renderHistory();
-}
-
-function famTab(team, el) {
-  ['10U','12U','14U','16U'].forEach(function(t) {
-    var panel = document.getElementById('fam-'+t);
-    if(panel) panel.style.display = t===team ? 'block' : 'none';
-    var btn = document.getElementById('fam-tab-'+t);
-    if(btn) {
-      btn.style.background = t===team ? 'var(--scarlet)' : 'transparent';
-      btn.style.borderColor = t===team ? 'var(--scarlet)' : 'var(--border2)';
-      btn.style.color = t===team ? 'var(--white)' : 'var(--muted)';
-    }
-  });
 }
 
 // ====== START ======
