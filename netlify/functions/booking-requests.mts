@@ -2,6 +2,7 @@ import type { Config } from "@netlify/functions";
 import { db } from "../../db/index.js";
 import { bookingRequests } from "../../db/schema.js";
 import { eq, desc } from "drizzle-orm";
+import { hasStaffSession, STAFF_NAME } from "./_shared/staff-session.mts";
 
 export default async (req: Request) => {
   const url = new URL(req.url);
@@ -26,6 +27,9 @@ export default async (req: Request) => {
   }
 
   if (req.method === "POST") {
+    if (["approve", "deny", "cancel"].includes(action ?? "") && !hasStaffSession(req)) {
+      return Response.json({ error: "Staff sign-in required" }, { status: 401 });
+    }
     const body = await req.json();
 
     if (action === "submit") {
@@ -77,7 +81,7 @@ export default async (req: Request) => {
         .update(bookingRequests)
         .set({
           status: "approved",
-          reviewedBy: body.reviewedBy || "Executive Director",
+          reviewedBy: STAFF_NAME,
           updatedAt: new Date(),
         })
         .where(eq(bookingRequests.id, body.id))
@@ -93,7 +97,7 @@ export default async (req: Request) => {
         .update(bookingRequests)
         .set({
           status: "denied",
-          reviewedBy: body.reviewedBy || "Executive Director",
+          reviewedBy: STAFF_NAME,
           updatedAt: new Date(),
         })
         .where(eq(bookingRequests.id, body.id))
@@ -109,7 +113,7 @@ export default async (req: Request) => {
         .update(bookingRequests)
         .set({
           status: "cancelled",
-          reviewedBy: body.reviewedBy || null,
+          reviewedBy: STAFF_NAME,
           updatedAt: new Date(),
         })
         .where(eq(bookingRequests.id, body.id))

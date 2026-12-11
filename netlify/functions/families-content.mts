@@ -1,5 +1,6 @@
 import { getStore } from '@netlify/blobs'
 import type { Config, Context } from '@netlify/functions'
+import { hasStaffSession } from './_shared/staff-session.mts'
 
 const STORE_NAME = 'tr-families-content'
 const BLOB_KEY = 'cards.json'
@@ -31,6 +32,7 @@ const json = (body: unknown, status = 200) =>
   })
 
 export default async (req: Request, _context: Context) => {
+  if (req.method === 'POST' && !hasStaffSession(req)) return json({ error: 'staff_sign_in_required' }, 401)
   const store = getStore({ name: STORE_NAME, consistency: 'strong' })
 
   if (req.method === 'OPTIONS') return json({ ok: true })
