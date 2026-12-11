@@ -8,8 +8,7 @@
     "@netlify/database": "^1.0.0",
     "@netlify/functions": "^4.0.0",
     "@netlify/identity": "^1.2.0",
-    "drizzle-orm": "^1.0.0-beta.22",
-    "qrcode": "^1.5.4"
+    "drizzle-orm": "^1.0.0-beta.22"
   },
   "devDependencies": {
     "drizzle-kit": "^1.0.0-beta.22"

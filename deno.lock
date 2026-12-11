@@ -15,8 +15,7 @@
         "npm:@netlify/database@1",
         "npm:@netlify/functions@4",
         "npm:drizzle-kit@^1.0.0-beta.22",
-        "npm:drizzle-orm@^1.0.0-beta.22",
-        "npm:qrcode@^1.5.4"
+        "npm:drizzle-orm@^1.0.0-beta.22"
       ]
     }
   }
