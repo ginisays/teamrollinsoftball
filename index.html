@@ -791,7 +791,7 @@ body:not(.is-fam-coach) .fam-edit-controls{display:none;}
     <div class="modal-title">Who Are You?</div>
     <div class="modal-tabs">
       <button class="modal-tab active" onclick="idTab('player',this)">Player / Parent</button>
-      <button class="modal-tab" onclick="idTab('coach',this)">Admin</button>
+      <button class="modal-tab" onclick="idTab('coach',this)">Staff</button>
     </div>
     <div id="id-player">
       <div class="modal-tabs" style="margin-bottom:14px;">
@@ -831,17 +831,10 @@ body:not(.is-fam-coach) .fam-edit-controls{display:none;}
       </div>
     </div>
     <div id="id-coach" style="display:none">
-      <div class="fg"><label>Coach</label>
-        <select id="c-who">
-          <option value="jaz">Coach Jaz — Hitting</option>
-          <option value="laurie">Coach Laurie — Pitching</option>
-          <option value="mo">Coach Mo — Defense</option>
-          <option value="jordan">Coach Jordan — All Programs</option>
-          <option value="ed">Executive Director</option>
-        </select>
-      </div>
-      <div class="fg"><label>Password</label><input id="c-pw" type="password" placeholder="Password"></div>
-      <button class="btn btn-w btn-full" onclick="loginCoach()">Coach Login</button>
+      <form onsubmit="event.preventDefault(); loginStaff()">
+        <div class="fg"><label for="c-pw">Staff Password</label><input id="c-pw" type="password" autocomplete="current-password" placeholder="Password" required></div>
+        <button class="btn btn-w btn-full" id="staff-login-btn" type="submit">Staff Login</button>
+      </form>
     </div>
   </div>
 </div>
@@ -1027,16 +1020,9 @@ body:not(.is-fam-coach) .fam-edit-controls{display:none;}
 
 <script>
 // ====== STATE ======
-var PW_KEY='tr_pw', ID_KEY='tr_id', SLOTS_KEY='tr_slots', PITCH_KEY='tr_pitch_slots', DEF_KEY='tr_def_slots', HIST_KEY='tr_history', PRAC_KEY='tr_practices', MEMBERS_KEY='tr_members', ROSTER_KEY='tr_roster', TOURN_KEY='tr_tourn';
+var ID_KEY='tr_id', SLOTS_KEY='tr_slots', PITCH_KEY='tr_pitch_slots', DEF_KEY='tr_def_slots', HIST_KEY='tr_history', PRAC_KEY='tr_practices', MEMBERS_KEY='tr_members', ROSTER_KEY='tr_roster', TOURN_KEY='tr_tourn';
 var TOURNAMENT_TEAMS = ['10U','12U','14U','16U'];
 var selectedTournamentTeams = TOURNAMENT_TEAMS.slice();
-var COACHES = {
-  jaz:    {name:'Coach Jaz',    specialty:'hitting',  pwKey:'tr_pw',        defaultPw:'Rollin',     role:'Hitting · Founder'},
-  laurie: {name:'Coach Laurie', specialty:'pitching', pwKey:'tr_pw_laurie', defaultPw:'White',      role:'Pitching'},
-  mo:     {name:'Coach Mo',     specialty:'defense',  pwKey:'tr_pw_mo',     defaultPw:'Miramontez', role:'Defense'},
-  jordan: {name:'Coach Jordan', specialty:'all', passwordDigest:'960bf671c8b52a4ff33193aac00b934515097417e1aeb3a662bb7a77cc3f11b3', role:'All Programs'},
-  ed:     {name:'Executive Director', specialty:'all', pwKey:'tr_pw_ed',    defaultPw:'mybitch',    role:'Executive Director'}
-};
 function canManage(area) {
   if(!identity || identity.type!=='coach') return false;
   if(identity.specialty==='all') return true;
@@ -1084,12 +1070,9 @@ var DEFAULT_TOURNEYS = [
 // ====== INIT ======
 function load() {
   try { var d=localStorage.getItem(ID_KEY); if(d) identity=JSON.parse(d); } catch(e){}
-  if(identity && identity.type==='coach' && !identity.specialty) {
-    var match = null;
-    for(var k in COACHES) { if(COACHES[k].name===identity.name) { match = COACHES[k]; break; } }
-    identity.specialty = match ? match.specialty : 'hitting';
-    identity.role = match ? match.role : (identity.role || 'Hitting · Founder');
-    save(ID_KEY, identity);
+  if(identity && identity.type==='coach') {
+    identity = null;
+    localStorage.removeItem(ID_KEY);
   }
   try { var d=localStorage.getItem(SLOTS_KEY); if(d) allSlots=JSON.parse(d); } catch(e){}
   try { var d=localStorage.getItem(PITCH_KEY); if(d) pitchSlots=JSON.parse(d); } catch(e){}
@@ -1230,12 +1213,12 @@ async function submitBookingRequest(slotId, slotType, slotDate, slotTime, slotDu
   } catch(e){ console.error('submitBookingRequest failed',e); toast('Request failed','err'); return false; }
 }
 
-async function approveBookingRequest(reqId, reviewedBy) {
+async function approveBookingRequest(reqId) {
   try {
     var r = await fetch('/api/booking-requests?action=approve', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({id:reqId,reviewedBy:reviewedBy})
+      body:JSON.stringify({id:reqId})
     });
     var data = await r.json();
     if(!r.ok) { toast(data.error || 'Approve failed','err'); return null; }
@@ -1246,12 +1229,12 @@ async function approveBookingRequest(reqId, reviewedBy) {
   } catch(e){ console.error('approveBookingRequest failed',e); toast('Approve failed','err'); return null; }
 }
 
-async function denyBookingRequest(reqId, reviewedBy) {
+async function denyBookingRequest(reqId) {
   try {
     var r = await fetch('/api/booking-requests?action=deny', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({id:reqId,reviewedBy:reviewedBy})
+      body:JSON.stringify({id:reqId})
     });
     var data = await r.json();
     if(!r.ok) { toast(data.error || 'Deny failed','err'); return null; }
@@ -1365,9 +1348,9 @@ async function handleApproveReq(reqId) {
   var req = bookingReqs.find(function(r){ return r.id===parseInt(reqId); });
   if(!req) { toast('Request not found','err'); return; }
   if(!confirm('Approve booking for '+req.playerName+' on '+req.slotDate+' at '+fmt(req.slotTime)+'?')) return;
-  var reviewerName = identity ? identity.name : 'Executive Director';
-  var result = await approveBookingRequest(parseInt(reqId), reviewerName);
+  var result = await approveBookingRequest(parseInt(reqId));
   if(!result) return;
+  var reviewerName = result.reviewedBy;
   var pool, saveKey, upsertFn;
   if(req.slotType==='hitting') { pool = allSlots; saveKey = SLOTS_KEY; upsertFn = sbUpsertSlot; }
   else if(req.slotType==='pitching') { pool = pitchSlots; saveKey = PITCH_KEY; upsertFn = sbUpsertPitchSlot; }
@@ -1409,8 +1392,7 @@ async function handleDenyReq(reqId) {
   var req = bookingReqs.find(function(r){ return r.id===parseInt(reqId); });
   if(!req) { toast('Request not found','err'); return; }
   if(!confirm('Deny booking request from '+req.playerName+'?')) return;
-  var reviewerName = identity ? identity.name : 'Executive Director';
-  var result = await denyBookingRequest(parseInt(reqId), reviewerName);
+  var result = await denyBookingRequest(parseInt(reqId));
   if(!result) return;
   var member = members.find(function(m){ return m.name.toLowerCase()===req.playerName.toLowerCase() && m.team===req.playerTeam; });
   if(member && member.parentEmail) {
@@ -1677,7 +1659,8 @@ function playerSub(tab, el) {
   document.getElementById('player-request').style.display = tab==='request' ? 'block' : 'none';
 }
 
-function completePlayerLogin(account, message) {
+async function completePlayerLogin(account, message) {
+  if(identity && identity.type==='coach' && !await endStaffSession()) return;
   identity = {type:'player', name:account.name, team:account.team, accountId:account.identityUserId||account.id};
   save(ID_KEY, identity);
   closeModal('modal-id');
@@ -1730,31 +1713,44 @@ async function loginPlayer() {
   }
 }
 
-async function passwordDigest(password) {
-  var bytes = new TextEncoder().encode(password);
-  var digest = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(digest)).map(function(byte){ return byte.toString(16).padStart(2,'0'); }).join('');
+function setStaffIdentity(session) {
+  identity = {type:'coach', name:session.name, team:'all', specialty:'all', role:'Staff'};
+  localStorage.removeItem(ID_KEY);
+  updateAuthUI();
 }
 
-async function loginCoach() {
-  var who = document.getElementById('c-who').value;
-  var coach = COACHES[who];
-  if(!coach) { toast('Pick a coach','err'); return; }
-  var pw = document.getElementById('c-pw').value;
-  var validPassword = false;
-  if(coach.passwordDigest) {
-    validPassword = await passwordDigest(pw) === coach.passwordDigest;
-  } else {
-    var stored = localStorage.getItem(coach.pwKey) || coach.defaultPw;
-    validPassword = pw === stored;
+async function restoreStaffSession() {
+  if(identity) return;
+  try {
+    var response = await fetch('/api/staff-session', {cache:'no-store'});
+    if(!response.ok) return;
+    var session = await response.json();
+    if(!identity) setStaffIdentity(session);
+  } catch(e) {}
+}
+
+async function loginStaff() {
+  var input = document.getElementById('c-pw');
+  var button = document.getElementById('staff-login-btn');
+  if(button.disabled) return;
+  button.disabled = true;
+  try {
+    var response = await fetch('/api/staff-session', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password:input.value})
+    });
+    if(response.status===401) { toast('Wrong password','err'); return; }
+    if(response.status===429) { toast('Too many attempts. Try again in a minute.','err'); return; }
+    if(!response.ok) throw new Error('Staff login unavailable');
+    setStaffIdentity(await response.json());
+    closeModal('modal-id');
+    toast('Staff signed in','ok');
+    if(pendingPage) { go(pendingPage); pendingPage=null; }
+  } catch(e) {
+    toast('Staff login is unavailable. Try again later.','err');
+  } finally {
+    input.value = '';
+    button.disabled = false;
   }
-  if(!validPassword) { toast('Wrong password','err'); return; }
-  identity = {type:'coach', name:coach.name, team:'all', specialty:coach.specialty, role:coach.role};
-  save(ID_KEY, identity);
-  closeModal('modal-id');
-  updateAuthUI();
-  toast(coach.name+' signed in','ok');
-  if(pendingPage) { go(pendingPage); pendingPage=null; }
 }
 
 async function submitAccount() {
@@ -1804,7 +1800,18 @@ function finishFamilySignup() {
   completePlayerLogin(account, 'Account created. Welcome, '+account.name+'!');
 }
 
-function logout() {
+async function endStaffSession() {
+  try {
+    var response = await fetch('/api/staff-session', {method:'DELETE'});
+    if(response.ok) return true;
+  } catch(e) {
+  }
+  toast('Could not sign out. Try again.','err');
+  return false;
+}
+
+async function logout() {
+  if(identity && identity.type==='coach' && !await endStaffSession()) return;
   identity = null;
   localStorage.removeItem(ID_KEY);
   isCoach = false;
@@ -3726,15 +3733,8 @@ function closeMob(){
 }
 
 load();
-identity = null; try { var d=localStorage.getItem(ID_KEY); if(d) identity=JSON.parse(d); } catch(e){}
-if(identity && identity.type==='coach' && !identity.specialty) {
-  var _m = null;
-  for(var _k in COACHES) { if(COACHES[_k].name===identity.name) { _m = COACHES[_k]; break; } }
-  identity.specialty = _m ? _m.specialty : 'hitting';
-  identity.role = _m ? _m.role : (identity.role || 'Hitting · Founder');
-  save(ID_KEY, identity);
-}
 updateAuthUI();
+restoreStaffSession();
 renderTourneys();
 renderRoster('10U');
 renderRoster('12U');
