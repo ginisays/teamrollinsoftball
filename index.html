@@ -66,6 +66,9 @@ button{font-family:inherit;}
 .home-program{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:24px clamp(24px,5vw,76px);align-items:start;padding-block:clamp(44px,6vw,86px);}
 .home-program p{max-width:45ch;color:var(--text);line-height:1.7;margin-top:4px;}
 .program-links{display:grid;justify-items:start;margin-top:6px;}
+.home-instagram{background:var(--wash);border-top:1px solid var(--border);padding:clamp(32px,5vw,72px) var(--gutter);}
+.instagram-feed{width:100%;max-width:800px;margin-inline:auto;container-type:inline-size;}
+.instagram-feed iframe{display:block;width:100%;height:760px;height:max(408px,calc(224px + 67cqw));border:1px solid var(--border);border-radius:var(--r);background:var(--paper);}
 #coaching-staff{scroll-margin-top:calc(var(--nav-height) + 20px);}
 
 /* BUTTONS */
@@ -493,6 +496,11 @@ body:not(.is-fam-coach) .fam-edit-controls{display:none;}
         <a class="text-link" href="#page-creed">What We Stand For <span aria-hidden="true">→</span></a>
         <a class="text-link" href="#page-coach">The Story Behind the Grit <span aria-hidden="true">→</span></a>
       </div>
+    </div>
+  </section>
+  <section class="home-instagram" aria-label="Team Rollin TX on Instagram">
+    <div class="instagram-feed">
+      <iframe src="https://www.instagram.com/teamrollintx/embed/" title="Recent Instagram posts from Team Rollin TX" loading="lazy"></iframe>
     </div>
   </section>
 </div>
