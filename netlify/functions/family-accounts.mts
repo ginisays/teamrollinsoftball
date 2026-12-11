@@ -5,7 +5,8 @@ import { createHash, randomBytes, randomInt, timingSafeEqual } from "node:crypto
 import { db } from "../../db/index.js";
 import { familyAccounts } from "../../db/schema.js";
 
-const TEAMS = new Set(["10U", "12U", "14U", "16U"]);
+const SPRING_TEAMS = new Set(["10U Purple", "10U Blue", "14U Red", "14U Black", "16U Gold"]);
+const SIGN_IN_TEAMS = new Set([...SPRING_TEAMS, "10U", "12U", "14U", "16U"]);
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpqorjjj";
 
 const json = (body: unknown, status = 200) =>
@@ -110,12 +111,12 @@ export default async (req: Request, context: Context) => {
 
   if (action === "register") {
     const playerName = clean(body.playerName, 100);
-    const playerTeam = clean(body.playerTeam, 10);
+    const playerTeam = String(body.playerTeam ?? "").trim();
     const parentName = clean(body.parentName, 100);
     const email = normalizeEmail(body.email);
     const password = String(body.password ?? "");
 
-    if (!playerName || !parentName || !email || !TEAMS.has(playerTeam)) {
+    if (!playerName || !parentName || !email || !SPRING_TEAMS.has(playerTeam)) {
       return json({ error: "Complete all account fields" }, 400);
     }
     if (!/^\S+@\S+\.\S+$/.test(email)) {
@@ -215,9 +216,9 @@ export default async (req: Request, context: Context) => {
 
   if (action === "verify-pin") {
     const playerName = clean(body.playerName, 100);
-    const playerTeam = clean(body.playerTeam, 10);
+    const playerTeam = String(body.playerTeam ?? "").trim();
     const pin = clean(body.pin, 6);
-    if (!playerName || !TEAMS.has(playerTeam) || !/^\d{6}$/.test(pin)) {
+    if (!playerName || !SIGN_IN_TEAMS.has(playerTeam) || !/^\d{6}$/.test(pin)) {
       return json({ error: "Enter the player name, team, and six-digit PIN" }, 400);
     }
 
