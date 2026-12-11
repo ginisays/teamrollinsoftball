@@ -54,7 +54,8 @@ button{font-family:inherit;}
 .hero-sub{max-width:38ch;font-size:clamp(15px,1.4vw,18px);line-height:1.65;color:var(--text);margin-bottom:26px;}
 .hero-btns{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;}
 .hero-photo{min-width:0;display:flex;flex-direction:column;background:var(--ink);color:var(--paper);}
-.hero-photo img{width:100%;height:auto;aspect-ratio:1.23;object-fit:cover;object-position:center;display:block;flex:1;min-height:0;}
+.hero-photo-stage{display:grid;place-items:center;flex:1;aspect-ratio:1.23;padding:clamp(15px,2.4vw,34px);overflow:hidden;background:var(--paper);}
+.hero-photo-stage img{display:block;width:min(80%,480px);height:auto;}
 .hero-photo figcaption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 16px;padding:13px 17px;border-left:4px solid var(--scarlet);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
 .hero-photo figcaption span:last-child{color:#dedede;}
 .text-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;background:none;color:var(--ink);cursor:pointer;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border2);}
@@ -470,7 +471,9 @@ body:not(.is-fam-coach) .fam-edit-controls{display:none;}
       </div>
     </div>
     <figure class="hero-photo">
-      <img src="assets/about-team.jpeg" width="521" height="420" alt="A Team Rollin coach works one-on-one with a player on the softball field" fetchpriority="high">
+      <div class="hero-photo-stage">
+        <img src="assets/team-rollin-huddle.webp" width="1120" height="1071" alt="Team Rollin softball players stand shoulder to shoulder with their arms around each other in a huddle" fetchpriority="high">
+      </div>
       <figcaption><span>Team Rollin TX</span><span>10U / 14U / 16U</span></figcaption>
     </figure>
   </section>
