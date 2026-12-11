@@ -29,7 +29,7 @@ button{font-family:inherit;}
 .site-header{position:sticky;top:0;z-index:100;background:var(--paper);border-top:3px solid var(--scarlet);border-bottom:1px solid var(--border);}
 .site-nav{height:var(--nav-height);max-width:var(--site-width);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:20px;}
 .nav-logo{display:inline-flex;align-items:center;gap:11px;text-align:left;white-space:nowrap;color:var(--ink);background:none;border:0;cursor:pointer;}
-.brand-badge{display:grid;place-items:center;width:42px;height:42px;border-radius:var(--r);background:var(--ink);color:var(--paper);font:italic 900 25px/1 var(--display-font);letter-spacing:-.035em;padding-right:3px;}
+.brand-badge{display:block;flex:none;border-radius:var(--r);}
 .brand-name{display:block;font:900 24px/.95 var(--display-font);text-transform:uppercase;}
 .brand-sub{display:block;margin-top:4px;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
 .nav-links{display:flex;align-items:center;gap:clamp(10px,1.3vw,21px);}
@@ -149,12 +149,12 @@ button{font-family:inherit;}
 .about-narrative{max-width:900px;margin:0 auto;}
 
 /* STAFF */
-.staff-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:960px;margin:0 auto;}
+.staff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:960px;margin:0 auto;}
 .staff-card{margin:0;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
-.staff-card img{width:100%;height:auto;display:block;}
+.staff-card img{width:100%;aspect-ratio:1295/1722;object-fit:cover;display:block;}
 .staff-card figcaption{padding:16px 20px 20px;}
-.staff-name{font-family:var(--display-font);font-weight:900;font-size:28px;text-transform:uppercase;line-height:1;margin-bottom:6px;}
-.staff-role{font-family:var(--body-font);font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+.staff-name{font-family:var(--display-font);font-weight:900;font-size:28px;text-transform:uppercase;line-height:1;}
+.staff-name-centered{text-align:center;}
 
 /* STATS */
 .c-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
@@ -431,7 +431,7 @@ body:not(.is-fam-coach) .fam-edit-controls{display:none;}
 <header class="site-header">
   <nav class="site-nav" aria-label="Main navigation">
     <button type="button" class="nav-logo" aria-label="Team Rollin TX home" onclick="go('home');closeMob()">
-      <span class="brand-badge" aria-hidden="true">TR</span>
+      <img class="brand-badge" src="/assets/team-rollin-logo.webp" width="44" height="44" alt="">
       <span><span class="brand-name">Team Rollin TX</span><span class="brand-sub">Texas Fastpitch</span></span>
     </button>
     <div class="nav-links" id="nav-links">
@@ -562,14 +562,18 @@ body:not(.is-fam-coach) .fam-edit-controls{display:none;}
         <img src="assets/coach-jazmyn-rollin.jpeg" alt="Coach Jazmyn Rollin">
         <figcaption>
           <div class="staff-name">Jazmyn Rollin</div>
-          <div class="staff-role">Founder, CEO, 16/12u Head Coach</div>
         </figcaption>
       </figure>
       <figure class="staff-card">
         <img src="assets/coach-mo-miramontez.jpeg" alt="Coach Mo Miramontez">
         <figcaption>
-          <div class="staff-name">Mo Miramontez</div>
-          <div class="staff-role">14U Coach</div>
+          <div class="staff-name staff-name-centered">Mo Miramontez</div>
+        </figcaption>
+      </figure>
+      <figure class="staff-card">
+        <img src="assets/coach-sierra-wooley.webp" alt="Coaching announcement highlighting Sierra Wooley’s all-conference honors and national top-10 ranking in stolen bases" loading="lazy">
+        <figcaption>
+          <div class="staff-name">Sierra Wooley</div>
         </figcaption>
       </figure>
     </div>
