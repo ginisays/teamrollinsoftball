@@ -1,4 +1,4 @@
-import { boolean, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, integer, jsonb, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 
 export const bookingRequests = pgTable("booking_requests", {
   id: serial().primaryKey(),
@@ -54,4 +54,19 @@ export const familyAccounts = pgTable("family_accounts", {
   status: text().notNull().default("approved"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export type RosterPlayer = {
+  name: string;
+  pos?: string;
+  num?: string;
+  ig?: string;
+  url?: string;
+  photo?: string;
+};
+
+export const teamRoster = pgTable("team_roster", {
+  id: integer().primaryKey(),
+  revision: integer().notNull(),
+  teams: jsonb().$type<Record<string, RosterPlayer[]>>().notNull(),
 });
